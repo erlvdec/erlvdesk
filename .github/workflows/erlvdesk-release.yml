@@ -1,0 +1,16 @@
+name: erlvDesk Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/erlvdesk-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "erlvdesk-1.5.3"
